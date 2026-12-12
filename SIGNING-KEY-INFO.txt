@@ -1,0 +1,13 @@
+Signing key for the existing Google Play app
+================================================
+
+Keystore file: signing/upload-key.keystore
+Key alias: my-key-alias
+Application ID: app.vercel.indonesainovobysuperbank.twa
+
+The keystore is private. Do not upload it to GitHub or share it.
+Use the password values from the original Google Play package's
+signing-key-info.txt when creating keystore.properties locally.
+
+The SHA-256 fingerprint was checked against the supplied keystore:
+55:1D:2F:A4:12:1E:F5:29:CC:01:91:77:B8:C7:C4:FD:1A:89:BE:0F:05:87:FF:7E:55:BF:21:35:39:97:55:BA

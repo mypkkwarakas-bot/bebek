@@ -1,15 +1,15 @@
 {
   "id": "./",
-  "name": "OVO",
-  "short_name": "OVO",
-  "description": "OVO by Supebank",
+  "name": "OVO Game Demo",
+  "short_name": "OVO Game",
+  "description": "Game hiburan demo. Bukan aplikasi atau layanan resmi OVO.",
   "lang": "id-ID",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "orientation": "portrait",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#32106f",
+  "theme_color": "#5b2bbf",
   "icons": [
     {
       "src": "./icons/icon-192.png",
@@ -35,5 +35,9 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "display_override": [
+    "fullscreen",
+    "standalone"
   ]
 }

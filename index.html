@@ -1669,7 +1669,15 @@ if(location.hash==='#history')openHist(true);
       if(bad)return;
       $('pname').textContent=n;$('pphone').textContent=ph;closeSheet();say('Profil berhasil diperbarui');return;
     }
-    if(t.closest('#so-ok')){closeSheet();setTab('home');say('Kamu berhasil keluar dari OVO');return}
+    if(t.closest('#so-ok')){
+      /* Sign Out: hapus sesi login lalu buka alur login (ovo-login-flow.html) */
+      closeSheet();
+      try{sessionStorage.clear()}catch(err){}
+      try{Object.keys(localStorage).forEach(function(k){if(/^(sb-|supabase|ovo_)/i.test(k))localStorage.removeItem(k)})}catch(err){}
+      say('Kamu berhasil keluar dari OVO');
+      setTimeout(function(){location.replace('ovo-login-flow.html')},250);
+      return;
+    }
     var up=t.closest('[data-act="upgrade"]');if(up){e.stopPropagation();return}
     var r=t.closest('.row');if(!r)return;
     if(r.dataset.act==='finger'){

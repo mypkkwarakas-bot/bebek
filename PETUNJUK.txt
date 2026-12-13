@@ -1,0 +1,46 @@
+PAKET KONFIGURASI OVO — TWA FULLSCREEN / IMMERSIVE
+===================================================
+
+File:
+- manifest.webmanifest
+  Upload ke root situs. Properti "display": "fullscreen" meminta mode fullscreen.
+  Bubblewrap membaca properti ini dan mengonfigurasi Android menjadi immersive.
+- .well-known/assetlinks.json
+  Upload ke root situs dengan struktur folder persis .well-known/assetlinks.json.
+  URL publik wajib:
+  https://indonesainovobysuperbank.vercel.app/.well-known/assetlinks.json
+- assetlinks.json
+  Salinan referensi; yang dipakai Chrome harus berada di .well-known/.
+- AndroidManifest.xml
+  Contoh manifest TWA untuk proyek Android. Gabungkan dengan manifest proyek,
+  jangan menimpa seluruh file manifest yang sudah ada.
+- strings.xml
+  Resource app_name dan asset_statements. Gabungkan ke app/src/main/res/values/strings.xml,
+  jangan membuat resource duplikat.
+
+Identitas:
+- Domain: https://indonesainovobysuperbank.vercel.app/
+- Android package/applicationId: app.vercel.indonesainovobysuperbank.twa
+- SHA-256 fingerprint: 55:1D:2F:A4:12:1E:F5:29:CC:01:91:77:B8:C7:C4:FD:1A:89:BE:0F:05:87:FF:7E:55:BF:21:35:39:97:55:BA
+
+Cara pasang:
+1. Upload manifest.webmanifest ke root website.
+2. Upload file .well-known/assetlinks.json ke path .well-known/assetlinks.json.
+3. Pastikan index.html milikmu memuat link manifest:
+   <link rel="manifest" href="/manifest.webmanifest">
+   (Kamu bilang akan mengunggah index.html sendiri; file itu tidak disertakan/diubah di paket ini.)
+4. Gabungkan asset_statements dari strings.xml ke resource Android dan metadata
+   asset_statements dari AndroidManifest.xml ke application.
+5. Pastikan LauncherActivity memakai DEFAULT_URL dan SCOPE domain yang sama.
+6. Bangun ulang APK/AAB melalui proyek TWA/PWA Builder dengan manifest display fullscreen.
+7. Jika APK/AAB ditandatangani dengan sertifikat lain (misalnya Play App Signing),
+   tambahkan SHA-256 fingerprint sertifikat tersebut ke assetlinks.json juga.
+
+PENTING:
+- Fingerprint di atas diambil dari konfigurasi paket PWA Builder yang sebelumnya
+  tercatat untuk package ID tersebut. Pastikan APK/AAB final ditandatangani dengan
+  sertifikat yang cocok; bila tidak, TWA akan menampilkan toolbar browser.
+- Digital Asset Links harus dapat diakses publik tanpa login/redirect dan package ID
+  harus sama persis. Chrome mencari file di /.well-known/assetlinks.json.
+- XML/JSON lokal telah divalidasi sintaks. Saya tidak dapat menyatakan domain live
+  sudah benar atau APK sudah berhasil dibangun karena keduanya belum diuji.
